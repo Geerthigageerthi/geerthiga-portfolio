@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geerthiga R — Software Developer &amp; GenAI Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root[data-theme="light"] {
+      --bg: #f5f2eb;
+      --surface: #ffffff;
+      --surface-alt: #ece8de;
+      --text: #141413;
+      --muted: #5a5852;
+      --border: #dcd6c8;
+      --accent: #d94f2b;
+      --accent-soft: rgba(217, 79, 43, 0.1);
+      --badge-bg: #141413;
+      --badge-text: #f5f2eb;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a0a0c;
+      --surface: #131317;
+      --surface-alt: #1b1b21;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #27272d;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --badge-bg: #f4f4f5;
+      --badge-text: #0a0a0c;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .bento-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+    .bento-card:hover {
+      border-color: var(--accent);
+    }
+    .surface-alt {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .text-muted { color: var(--muted); }
+    .text-accent { color: var(--accent); }
+    .bg-accent { background-color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .border-theme { border-color: var(--border); }
+    .btn-primary {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+  </style>
+</head>
+<body class="antialiased pb-20">
+
+  <!-- Floating Pill Navigation -->
+  <div class="sticky top-4 z-50 mx-auto max-w-4xl px-4">
+    <nav class="bento-card flex items-center justify-between rounded-full px-5 py-2.5 shadow-lg shadow-black/5 backdrop-blur-md">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">GR</span>
+        <span class="display text-sm font-bold tracking-tight">Geerthiga R</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-xs font-medium text-muted">
+        <a href="#bento-hero" class="hover:text-accent transition">AI Bio</a>
+        <a href="#projects" class="hover:text-accent transition">Projects</a>
+        <a href="#experience" class="hover:text-accent transition">Experience</a>
+        <a href="#credentials" class="hover:text-accent transition">Credentials</a>
+        <a href="#contact" class="hover:text-accent transition">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" id="theme-btn" title="Switch Theme"
+          class="surface-alt rounded-full px-3 py-1.5 text-xs font-medium hover:opacity-80 transition">
+          🌙 Dark
+        </button>
+        <a href="#contact" class="btn-primary rounded-full px-4 py-1.5 text-xs font-semibold hover:opacity-90 transition">
+          Hire Me
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hero Bento Grid -->
+  <header id="bento-hero" class="mx-auto max-w-6xl px-5 pt-10">
+    <div class="grid gap-4 lg:grid-cols-12">
+
+      <!-- Main Intro Tile (7 cols) -->
+      <div class="bento-card lg:col-span-7 rounded-3xl p-7 sm:p-10 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1 text-xs font-semibold text-accent">
+            <span class="h-2 w-2 rounded-full bg-accent animate-pulse"></span>
+            MCA Final-Year • Open to Entry-Level IT &amp; AI Roles
+          </div>
+
+          <h1 class="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-[54px] leading-[1.08]">
+            Building intelligent software &amp; <span class="text-accent">self-verifying AI</span>.
+          </h1>
+
+          <p class="mt-5 text-base text-muted leading-relaxed max-w-xl">
+            I’m <strong class="font-semibold" style="color: var(--text);">Geerthiga R</strong>, a Software Developer and Generative AI Enthusiast from Nagercoil. Blending a <strong class="font-semibold" style="color: var(--text);">9.12 CGPA</strong> academic foundation with internships in Data Science, AI/ML, and Web Development.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#projects" class="btn-primary rounded-xl px-5 py-3 text-xs font-semibold hover:opacity-90 transition">
+            Explore Flagship AI Project ↓
+          </a>
+          <button onclick="copyEmail()" id="hero-copy-btn" class="surface-alt rounded-xl px-5 py-3 text-xs font-semibold hover:opacity-80 transition">
+            Copy raviravir763@gmail.com
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Recruiter AI Assistant Tile (5 cols) -->
+      <div class="lg:col-span-5 rounded-3xl bg-[#111215] text-zinc-100 border border-zinc-800 p-6 flex flex-col justify-between shadow-xl">
+        <div>
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+              <span class="mono text-xs font-medium text-zinc-200">geerthiga-assistant.ai</span>
+            </div>
+            <span class="mono text-[10px] text-zinc-500">INTERACTIVE BIO</span>
+          </div>
+
+          <!-- Quick Prompts -->
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <button onclick="askAI('hire')" class="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-emerald-400 hover:text-emerald-300 transition">
+              Why hire her?
+            </button>
+            <button onclick="askAI('mca')" class="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-emerald-400 hover:text-emerald-300 transition">
+              MCA GenAI Agent
+            </button>
+            <button onclick="askAI('internships')" class="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-emerald-400 hover:text-emerald-300 transition">
+              3 Internships
+            </button>
+            <button onclick="askAI('skills')" class="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-emerald-400 hover:text-emerald-300 transition">
+              Tech Stack
+            </button>
+          </div>
+
+          <!-- Output Terminal -->
+          <div id="ai-output" class="mono mt-4 h-44 overflow-y-auto rounded-xl bg-black/60 border border-zinc-800/80 p-3.5 text-xs leading-relaxed text-emerald-300/95">
+            > Hello! Click a prompt above or ask anything below (e.g., "cgpa", "python", "experience") to inspect Geerthiga's profile.
+          </div>
+        </div>
+
+        <!-- Custom Question Input -->
+        <form onsubmit="handleCustomQuestion(event)" class="mt-3 flex gap-2">
+          <input id="ai-input" type="text" placeholder="Ask about Python, MCA, internships..."
+            class="mono w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-200 placeholder:text-zinc-500 focus:border-emerald-400 focus:outline-none" />
+          <button type="submit" class="rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 transition">
+            Ask
+          </button>
+        </form>
+      </div>
+
+      <!-- Bottom Bento Strip: Stats + Location -->
+      <div class="bento-card lg:col-span-4 rounded-3xl p-6 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted">Academic Excellence</div>
+          <div class="display mt-1 text-3xl font-bold">9.12 CGPA</div>
+          <div class="mt-1 text-xs text-accent font-medium">BCA Topper • First Class w/ Distinction</div>
+        </div>
+        <div class="display text-4xl font-bold opacity-15">01</div>
+      </div>
+
+      <div class="bento-card lg:col-span-4 rounded-3xl p-6 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted">Industry Exposure</div>
+          <div class="display mt-1 text-3xl font-bold">3 Internships</div>
+          <div class="mt-1 text-xs text-muted">Data Science • AI/ML • Web Dev</div>
+        </div>
+        <div class="display text-4xl font-bold opacity-15">02</div>
+      </div>
+
+      <div class="bento-card lg:col-span-4 rounded-3xl p-6 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted">Based In</div>
+          <div class="display mt-1 text-xl font-bold">Nagercoil, India</div>
+          <div id="ist-clock" class="mono mt-1 text-xs text-accent">IST • Tamil, English, Malayalam</div>
+        </div>
+        <div class="display text-4xl font-bold opacity-15">03</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects Section (With Interactive Before/After Code Toggle) -->
+  <section id="projects" class="mx-auto max-w-6xl px-5 pt-16">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="mono text-xs uppercase tracking-widest text-accent">01 / Selected Builds</span>
+        <h2 class="mt-1 text-3xl font-bold tracking-tight">Featured Projects</h2>
+      </div>
+      <span class="text-xs text-muted">Interactive preview available on MCA Flagship Build</span>
+    </div>
+
+    <div class="grid gap-5 lg:grid-cols-12">
+      <!-- Flagship MCA Project (8 cols) -->
+      <div class="bento-card lg:col-span-8 rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
+              Final-Year MCA Individual Project
+            </span>
+            <span class="mono text-xs text-muted">GenAI + Test-Driven Verification</span>
+          </div>
+
+          <h3 class="mt-4 text-2xl font-bold leading-snug">
+            GenAI-Powered Autonomous Code Quality &amp; Repair Agent
+          </h3>
+          <p class="mt-2.5 text-sm text-muted leading-relaxed">
+            Analyzes source code for syntax, logical, and quality defects, generates corrected patches, and executes automated test cases to verify expected output—re-analyzing failures iteratively until verified.
+          </p>
+
+          <!-- Interactive Before/After Code Widget -->
+          <div class="mt-5 rounded-2xl bg-[#111215] border border-zinc-800 p-4 text-zinc-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="mono text-[11px] text-zinc-400">Live Agent Concept Preview</span>
+              <div class="flex rounded-lg bg-zinc-900 p-0.5 text-[11px] border border-zinc-800">
+                <button onclick="setPreviewMode('buggy')" id="btn-buggy" class="rounded-md bg-red-500/20 text-red-300 px-2.5 py-1 font-medium transition">
+                  1. Buggy Input
+                </button>
+                <button onclick="setPreviewMode('fixed')" id="btn-fixed" class="rounded-md text-zinc-400 px-2.5 py-1 font-medium hover:text-white transition">
+                  2. Agent Verified Fix
+                </button>
+              </div>
+            </div>
+            <pre id="code-preview" class="mono overflow-x-auto text-xs leading-6 text-red-300"></pre>
+            <div id="code-status" class="mono mt-2 pt-2 border-t border-zinc-800 text-[11px] text-amber-300"></div>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-2 mono text-[11px]">
+          <span class="surface-alt rounded-lg px-2.5 py-1">Python</span>
+          <span class="surface-alt rounded-lg px-2.5 py-1">Generative AI</span>
+          <span class="surface-alt rounded-lg px-2.5 py-1">AST Analysis</span>
+          <span class="surface-alt rounded-lg px-2.5 py-1">Automated Pytest</span>
+          <span class="surface-alt rounded-lg px-2.5 py-1">Iterative Self-Correction</span>
+        </div>
+      </div>
+
+      <!-- BCA Payroll Project (4 cols) -->
+      <div class="bento-card lg:col-span-4 rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <span class="rounded-full surface-alt px-3 py-1 text-xs font-medium text-muted">
+            Final-Year BCA • Team of 5
+          </span>
+          <h3 class="mt-4 text-xl font-bold leading-snug">
+            Online Employee Leave &amp; Payroll Management System
+          </h3>
+          <p class="mt-3 text-sm text-muted leading-relaxed">
+            A full-stack web platform automating leave approvals, salary computation, tax deductions, and digital pay slip generation to streamline HR operations and eliminate manual paperwork.
+          </p>
+
+          <ul class="mt-5 space-y-2 text-xs text-muted">
+            <li class="flex items-center gap-2"><span class="text-accent">●</span> Automated leave approval flow</li>
+            <li class="flex items-center gap-2"><span class="text-accent">●</span> Salary &amp; tax deduction engine</li>
+            <li class="flex items-center gap-2"><span class="text-accent">●</span> Instant digital payslip export</li>
+          </ul>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-theme flex flex-wrap gap-1.5 mono text-[11px]">
+          <span class="surface-alt rounded-lg px-2.5 py-1">HTML</span>
+          <span class="surface-alt rounded-lg px-2.5 py-1">CSS</span>
+          <span class="surface-alt rounded-lg px-2.5 py-1">JavaScript</span>
+          <span class="surface-alt rounded-lg px-2.5 py-1">SQL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="mx-auto max-w-6xl px-5 pt-16">
+    <div class="mb-6">
+      <span class="mono text-xs uppercase tracking-widest text-accent">02 / Industry Timeline</span>
+      <h2 class="mt-1 text-3xl font-bold tracking-tight">Internship Experience</h2>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-accent">May 2026</span>
+            <span class="mono text-muted">Bengaluru</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold">Data Science Intern</h3>
+          <p class="text-xs font-medium text-muted">Revoseven Technologies</p>
+          <p class="mt-3 text-sm text-muted leading-relaxed">
+            Completed MCA programme data science internship; recognized by the reporting manager as creative, punctual, and excellent in performance.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-theme text-xs font-medium text-accent">
+          ★ Excellent Performance Recognition
+        </div>
+      </div>
+
+      <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-accent">1 Month</span>
+            <span class="mono text-muted">Nagercoil</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold">AI / Machine Learning Intern</h3>
+          <p class="text-xs font-medium text-muted">AK Infopark Pvt. Ltd.</p>
+          <p class="mt-3 text-sm text-muted leading-relaxed">
+            Trained in core AI/ML concepts, executed data preprocessing workflows, and implemented foundational ML models while honing problem-solving skills.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-theme text-xs text-muted">
+          Data Preprocessing • ML Modeling
+        </div>
+      </div>
+
+      <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-accent">Dec 2024 – Jan 2025</span>
+            <span class="mono text-muted">Technopark</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold">Web Development Intern</h3>
+          <p class="text-xs font-medium text-muted">M Squares Technologies Pvt. Ltd.</p>
+          <p class="mt-3 text-sm text-muted leading-relaxed">
+            Completed a 2-week internship rated excellent by the company. Built responsive web interfaces and practice projects using HTML, CSS, and JavaScript.
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-theme text-xs font-medium text-accent">
+          ★ Rated Excellent by Company
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education, Skills & Certifications Bento -->
+  <section id="credentials" class="mx-auto max-w-6xl px-5 pt-16">
+    <div class="mb-6">
+      <span class="mono text-xs uppercase tracking-widest text-accent">03 / Background</span>
+      <h2 class="mt-1 text-3xl font-bold tracking-tight">Education, Skills &amp; Training</h2>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-12">
+      <!-- Education (5 cols) -->
+      <div class="bento-card lg:col-span-5 rounded-3xl p-7 space-y-5">
+        <h3 class="text-lg font-bold">Education</h3>
+        <div class="surface-alt rounded-2xl p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-sm">Master of Computer Applications (MCA)</span>
+            <span class="text-[11px] font-semibold text-accent">Final Year</span>
+          </div>
+          <p class="mt-1 text-xs text-muted">Mother Teresa Women's University, Kodaikanal</p>
+        </div>
+        <div class="surface-alt rounded-2xl p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-sm">Bachelor of Computer Applications (BCA)</span>
+            <span class="mono text-[11px] text-muted">2022–2025</span>
+          </div>
+          <p class="mt-1 text-xs text-muted">St. Jerome's College of Arts and Science, Nagercoil</p>
+          <p class="mt-2 text-xs font-semibold text-accent">Academic Topper • CGPA: 9.12 • Distinction</p>
+        </div>
+      </div>
+
+      <!-- Skills Matrix (4 cols) -->
+      <div class="bento-card lg:col-span-4 rounded-3xl p-7">
+        <h3 class="text-lg font-bold mb-4">Technical Toolkit</h3>
+        <div class="space-y-4 text-xs">
+          <div>
+            <div class="text-muted mb-2 font-medium">Languages &amp; Data</div>
+            <div class="flex flex-wrap gap-1.5 mono">
+              <span class="surface-alt rounded-lg px-2.5 py-1">Python</span>
+              <span class="surface-alt rounded-lg px-2.5 py-1">Java</span>
+              <span class="surface-alt rounded-lg px-2.5 py-1">C</span>
+              <span class="surface-alt rounded-lg px-2.5 py-1">SQL</span>
+              <span class="surface-alt rounded-lg px-2.5 py-1">MongoDB</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-muted mb-2 font-medium">Web &amp; Front-End</div>
+            <div class="flex flex-wrap gap-1.5 mono">
+              <span class="surface-alt rounded-lg px-2.5 py-1">HTML</span>
+              <span class="surface-alt rounded-lg px-2.5 py-1">CSS</span>
+              <span class="surface-alt rounded-lg px-2.5 py-1">JavaScript</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-muted mb-2 font-medium">Strengths</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="surface-alt rounded-lg px-2.5 py-1">Problem-Solving</span>
+              <span class="surface-alt rounded-lg px-2.5 py-1">Teamwork</span>
+              <span class="surface-alt rounded-lg px-2.5 py-1">Communication</span>
+              <span class="surface-alt rounded-lg px-2.5 py-1">Adaptability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications (3 cols) -->
+      <div class="bento-card lg:col-span-3 rounded-3xl p-7">
+        <h3 class="text-lg font-bold mb-4">Certifications</h3>
+        <ul class="space-y-3 text-xs">
+          <li class="border-b border-theme pb-2.5">
+            <div class="font-semibold">Data Science Internship</div>
+            <div class="text-muted">Revoseven Tech • May 2026</div>
+          </li>
+          <li class="border-b border-theme pb-2.5">
+            <div class="font-semibold">AI, Data Science, IoT &amp; Cyber Security Seminar</div>
+            <div class="text-muted">MTWU • Feb 2026</div>
+          </li>
+          <li class="border-b border-theme pb-2.5">
+            <div class="font-semibold">Web Dev Internship</div>
+            <div class="text-muted">M Squared Software • Jan 2025</div>
+          </li>
+          <li>
+            <div class="font-semibold">Industrial Visit</div>
+            <div class="text-muted">AK Infopark • Aug 2024</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="mx-auto max-w-6xl px-5 pt-16">
+    <div class="bento-card rounded-3xl p-8 sm:p-10 grid gap-8 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-5">
+        <span class="mono text-xs uppercase tracking-widest text-accent">04 / Get In Touch</span>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight">Ready to contribute to your team.</h2>
+        <p class="mt-3 text-sm text-muted leading-relaxed">
+          Open to entry-level Software Development, Generative AI, and Data Science roles. Let’s connect!
+        </p>
+
+        <div class="mt-6 space-y-2.5 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="mono text-xs text-accent">EMAIL</span>
+            <a href="mailto:raviravir763@gmail.com" class="font-medium hover:underline">raviravir763@gmail.com</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="mono text-xs text-accent">PHONE</span>
+            <a href="tel:+919360142266" class="font-medium hover:underline">+91 93601 42266</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="mono text-xs text-accent">BASE </span>
+            <span class="text-muted">Nagercoil, Kanyakumari - 629501</span>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="sendEmail(event)" class="lg:col-span-7 space-y-3">
+        <div class="grid gap-3 sm:grid-cols-2">
+          <input id="sender-name" type="text" required placeholder="Your Name"
+            class="surface-alt w-full rounded-xl px-4 py-3 text-sm focus:outline-none" />
+          <input id="sender-subject" type="text" required placeholder="Opportunity / Subject"
+            class="surface-alt w-full rounded-xl px-4 py-3 text-sm focus:outline-none" />
+        </div>
+        <textarea id="sender-message" rows="3" required placeholder="Your message..."
+          class="surface-alt w-full rounded-xl px-4 py-3 text-sm focus:outline-none"></textarea>
+        <button type="submit" class="btn-primary w-full rounded-xl py-3 text-sm font-semibold hover:opacity-90 transition">
+          Send Message →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="mx-auto max-w-6xl px-5 pt-10 text-center text-xs text-muted">
+    © 2026 Geerthiga R • Software Developer &amp; Generative AI Enthusiast
+  </footer>
+
+  <script>
+    // 1. Theme Switcher
+    function toggleTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-btn");
+      if (root.getAttribute("data-theme") === "light") {
+        root.setAttribute("data-theme", "dark");
+        btn.textContent = "☀️ Paper";
+      } else {
+        root.setAttribute("data-theme", "light");
+        btn.textContent = "🌙 Dark";
+      }
+    }
+
+    // 2. Interactive Recruiter AI Terminal
+    const aiKnowledge = {
+      hire: "Geerthiga combines strong computer science fundamentals (9.12 CGPA, BCA Academic Topper) with 3 real-world internships across Data Science (Revoseven Tech, Bengaluru), AI/ML (AK Infopark), and Web Dev (M Squares Tech)—plus a flagship MCA GenAI autonomous repair agent.",
+      mca: "Her final-year MCA project is a GenAI-Powered Autonomous Code Quality & Repair Agent with Test-Driven Verification. It scans source code, detects bugs, synthesizes fixes, and runs automated pytest suites—retrying automatically if tests fail.",
+      internships: "1) Data Science Intern at Revoseven Technologies, Bengaluru (May 2026 — recognized as creative, punctual & excellent).\n2) AI/ML Intern at AK Infopark (1 month — preprocessing & ML models).\n3) Web Dev Intern at M Squares Technologies, Technopark (rated excellent).",
+      skills: "Languages: Python, Java, C, JavaScript, HTML, CSS.\nDatabases: SQL, MongoDB.\nFocus Areas: Generative AI, Machine Learning, Data Science, Full-Stack Web Development.\nSpoken: English, Tamil, Malayalam.",
+      education: "Currently completing MCA at Mother Teresa Women's University, Kodaikanal. Completed BCA (2022–2025) at St. Jerome's College, Nagercoil as Academic Topper with 9.12 CGPA (First Class with Distinction).",
+      contact: "Email: raviravir763@gmail.com | Phone: +91 93601 42266 | Location: Nagercoil, Tamil Nadu."
+    };
+
+    let typingTimer = null;
+
+    function streamTerminalText(text) {
+      clearInterval(typingTimer);
+      const out = document.getElementById("ai-output");
+      out.textContent = "";
+      let i = 0;
+      typingTimer = setInterval(() => {
+        out.textContent += text[i];
+        out.scrollTop = out.scrollHeight;
+        i++;
+        if (i >= text.length) clearInterval(typingTimer);
+      }, 12);
+    }
+
+    function askAI(topic) {
+      const answer = aiKnowledge[topic] || aiKnowledge.hire;
+      streamTerminalText(`> ${answer}`);
+    }
+
+    function handleCustomQuestion(e) {
+      e.preventDefault();
+      const input = document.getElementById("ai-input");
+      const q = input.value.toLowerCase().trim();
+      if (!q) return;
+
+      let topic = "hire";
+      if (q.includes("mca") || q.includes("agent") || q.includes("genai") || q.includes("project")) topic = "mca";
+      else if (q.includes("intern") || q.includes("exp") || q.includes("work") || q.includes("revoseven")) topic = "internships";
+      else if (q.includes("skill") || q.includes("python") || q.includes("java") || q.includes("sql") || q.includes("stack")) topic = "skills";
+      else if (q.includes("cgpa") || q.includes("edu") || q.includes("bca") || q.includes("college")) topic = "education";
+      else if (q.includes("mail") || q.includes("phone") || q.includes("contact") || q.includes("call")) topic = "contact";
+
+      streamTerminalText(`Q: "${input.value}"\n\n> ${aiKnowledge[topic]}`);
+      input.value = "";
+    }
+
+    // 3. Interactive Before/After Code Toggle inside MCA Project Card
+    function setPreviewMode(mode) {
+      const codeEl = document.getElementById("code-preview");
+      const statusEl = document.getElementById("code-status");
+      const btnBuggy = document.getElementById("btn-buggy");
+      const btnFixed = document.getElementById("btn-fixed");
+
+      if (mode === "buggy") {
+        codeEl.className = "mono overflow-x-auto text-xs leading-6 text-red-300";
+        codeEl.textContent =
+`def calculate_rate(conversions: int, visits: int) -> float:
+    return round((conversions / visits) * 100, 2)  # Crashes if visits == 0!`;
+        statusEl.className = "mono mt-2 pt-2 border-t border-zinc-800 text-[11px] text-amber-300";
+        statusEl.textContent = "✗ Failed pytest: ZeroDivisionError on visits=0 → Agent synthesizing repair...";
+        btnBuggy.className = "rounded-md bg-red-500/20 text-red-300 px-2.5 py-1 font-medium transition";
+        btnFixed.className = "rounded-md text-zinc-400 px-2.5 py-1 font-medium hover:text-white transition";
+      } else {
+        codeEl.className = "mono overflow-x-auto text-xs leading-6 text-emerald-300";
+        codeEl.textContent =
+`def calculate_rate(conversions: int, visits: int) -> float:
+    if visits <= 0:
+        return 0.0
+    return round((conversions / visits) * 100, 2)`;
+        statusEl.className = "mono mt-2 pt-2 border-t border-zinc-800 text-[11px] text-emerald-400";
+        statusEl.textContent = "✓ Verified by TDV Sandbox: 4/4 automated test cases passed!";
+        btnFixed.className = "rounded-md bg-emerald-500/20 text-emerald-300 px-2.5 py-1 font-medium transition";
+        btnBuggy.className = "rounded-md text-zinc-400 px-2.5 py-1 font-medium hover:text-white transition";
+      }
+    }
+
+    // 4. Live IST Clock & Copy Email & Mailto
+    function updateClock() {
+      const time = new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
+      document.getElementById("ist-clock").textContent = `IST ${time} • English, Tamil, Malayalam`;
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText("raviravir763@gmail.com");
+      const btn = document.getElementById("hero-copy-btn");
+      btn.textContent = "Copied Email ✓";
+      setTimeout(() => (btn.textContent = "Copy raviravir763@gmail.com"), 2000);
+    }
+
+    function sendEmail(e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById("sender-name").value);
+      const subject = encodeURIComponent(document.getElementById("sender-subject").value);
+      const msg = encodeURIComponent(document.getElementById("sender-message").value + `\n\n— From: ${name}`);
+      window.location.href = `mailto:raviravir763@gmail.com?subject=${subject}&body=${msg}`;
+    }
+
+    setPreviewMode("buggy");
+    updateClock();
+    setInterval(updateClock, 30000);
+  </script>
+</body>
+</html>
